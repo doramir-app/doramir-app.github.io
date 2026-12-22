@@ -1,7 +1,7 @@
 {
-  "versionCode": 40,
-  "versionName": "0.19.3",
-  "apk": "https://github.com/doramir-app/doramir-app.github.io/releases/download/v0.19.3/doramir.apk",
-  "size": 6525667,
-  "notes": "Добровольная поддержка проекта: баннер на Главной (можно скрыть на неделю), пункт в «Ещё» и QR-код в «Настройках» на ТВ"
+  "versionCode": 41,
+  "versionName": "0.19.4",
+  "apk": "https://github.com/doramir-app/doramir-app.github.io/releases/download/v0.19.4/doramir.apk",
+  "size": 6525665,
+  "notes": "Небольшое обновление"
 }
