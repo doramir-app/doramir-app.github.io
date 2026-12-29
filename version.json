@@ -1,7 +1,7 @@
 {
-  "versionCode": 43,
-  "versionName": "0.19.6",
-  "apk": "https://github.com/doramir-app/doramir-app.github.io/releases/download/v0.19.6/doramir.apk",
-  "size": 6558606,
-  "notes": "Свои списки в закладках, импорт и отправка списков друзьям, более быстрая загрузка статистики, точный подсчёт серий (без «Весь сезон») и общие исправления стабильности."
+  "versionCode": 44,
+  "versionName": "0.19.7",
+  "apk": "https://github.com/doramir-app/doramir-app.github.io/releases/download/v0.19.7/doramir.apk",
+  "size": 6558594,
+  "notes": "Мгновенная синхронизация пользовательских списков между телефоном и ТВ (в реальном времени через LiveSync и при возврате в приложение)."
 }
