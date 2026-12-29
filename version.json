@@ -1,7 +1,7 @@
 {
-  "versionCode": 45,
-  "versionName": "0.19.8",
-  "apk": "https://github.com/doramir-app/doramir-app.github.io/releases/download/v0.19.8/doramir.apk",
-  "size": 6575196,
-  "notes": "Умные ссылки на списки и дорамы: по ссылке на список открывается экран добавления в один тап (а без приложения — страница списка в браузере с кнопкой «Скачать»)."
+  "versionCode": 46,
+  "versionName": "0.19.9",
+  "apk": "https://github.com/doramir-app/doramir-app.github.io/releases/download/v0.19.9/doramir.apk",
+  "size": 6575188,
+  "notes": "Настройка пунктов меню в «Настройках» (на телефоне — выбор и порядок вкладок нижней панели, на ТВ — порядок и скрытие разделов) и постеры дорам на веб-странице общих списков."
 }
