@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.doramatv.tv",
+      "sha256_cert_fingerprints": [
+        "C3:01:D4:7A:70:70:8D:D2:9A:F4:79:94:28:7E:2F:D2:BF:46:9A:E8:9A:D4:4F:85:1A:A6:C5:5C:AD:8C:2D:E5"
+      ]
+    }
+  }
+]

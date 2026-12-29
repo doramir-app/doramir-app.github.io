@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Список дорам — Дорамир</title>
+<meta name="description" content="Общий список дорам в приложении Дорамир для Android, Android TV и Windows.">
+<meta name="theme-color" content="#0E0E14">
+<meta property="og:title" content="Список дорам в Дорамире">
+<meta property="og:description" content="Откройте список прямо в приложении Дорамир или скачайте его бесплатно.">
+<meta property="og:image" content="../assets/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root {
+  --bg: #0E0E14;
+  --surface: #17141F;
+  --surface-2: #211C2B;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #FFFFFF;
+  --muted: rgba(255, 255, 255, 0.68);
+  --faint: rgba(255, 255, 255, 0.48);
+  --accent: #FF4F7B;
+  --accent-soft: #FFD1DC;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 79, 123, 0.16), transparent 65%), var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 780px; margin: 0 auto; padding: 24px 18px 48px; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 19px; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.hero {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+  padding: 24px 22px; margin-bottom: 18px;
+}
+h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; }
+.sub { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 20px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); text-decoration: none;
+  font-weight: 600; font-size: 15px; cursor: pointer; font-family: inherit;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+.hint { margin-top: 12px; font-size: 13px; color: var(--faint); }
+.list { display: grid; gap: 10px; }
+.item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 10px;
+}
+.poster {
+  width: 50px; height: 70px; border-radius: 9px; flex: none;
+  background: var(--surface-2); object-fit: cover;
+  display: grid; place-items: center; color: var(--faint); font-weight: 700; font-size: 16px;
+}
+.meta { min-width: 0; flex: 1; }
+.title { font-weight: 600; font-size: 15px; color: var(--text); }
+.details { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.num { color: var(--faint); font-size: 13px; width: 24px; text-align: right; flex: none; }
+.empty { text-align: center; color: var(--muted); padding: 28px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.ios { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 79, 123, 0.1); border: 1px solid rgba(255, 79, 123, 0.25); font-size: 13px; color: var(--accent-soft); }
+@media (max-width: 520px) {
+  h1 { font-size: 24px; }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../assets/icon-192.png" alt="" width="34" height="34">Дорамир</a>
+    <a href="../" style="color:var(--muted);text-decoration:none;font-size:14px;">О приложении</a>
+  </header>
+
+  <section class="hero">
+    <h1 id="list-title">Список дорам</h1>
+    <p class="sub" id="list-sub">Откройте этот список прямо в приложении Дорамир — останется только нажать «Добавить».</p>
+    <div class="buttons">
+      <a class="btn primary" id="open-btn" href="../">Открыть в Дорамире</a>
+      <a class="btn" id="apk-btn" href="https://github.com/doramir-app/doramir-app.github.io/releases/latest/download/doramir.apk" download>Скачать Дорамир (Android)</a>
+      <button class="btn" id="copy-btn" type="button" hidden>Скопировать список</button>
+    </div>
+    <div class="ios" id="ios-note" hidden>Версии для iPhone пока нет — список можно посмотреть ниже или скопировать в заметки. Дорамир доступен на Android, Android TV и Windows.</div>
+    <div class="hint" id="hint">Если приложение уже установлено, кнопка «Открыть в Дорамире» сразу откроет экран добавления.</div>
+  </section>
+
+  <div id="items" class="list"></div>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var rawHash = (location.hash || '').replace(/^#/, '');
+  var token = rawHash || params.get('d') || '';
+  if (!/^[A-Za-z0-9\-_]+$/.test(token)) token = '';
+
+  var openBtn = document.getElementById('open-btn');
+  var copyBtn = document.getElementById('copy-btn');
+  var titleEl = document.getElementById('list-title');
+  var subEl = document.getElementById('list-sub');
+  var itemsEl = document.getElementById('items');
+  var iosNote = document.getElementById('ios-note');
+
+  var isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isIos) iosNote.hidden = false;
+
+  if (token) {
+    openBtn.href = 'doramatv://list?d=' + encodeURIComponent(token);
+  } else {
+    openBtn.style.display = 'none';
+    titleEl.textContent = 'Ссылка на список пуста';
+    subEl.textContent = 'Проверьте, что ссылка скопирована целиком, или скачайте Дорамир.';
+    return;
+  }
+
+  function base64UrlToBytes(b64u) {
+    var b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function safePoster(url) {
+    return typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null;
+  }
+
+  function render(payload) {
+    var name = (payload && typeof payload.name === 'string' && payload.name.trim()) ? payload.name.trim() : 'Список дорам';
+    var items = (payload && Array.isArray(payload.items)) ? payload.items : [];
+    document.title = name + ' — Дорамир';
+    titleEl.textContent = name;
+    subEl.textContent = items.length + ' дорам · откройте в Дорамире, чтобы добавить себе в один тап.';
+
+    itemsEl.textContent = '';
+    if (!items.length) {
+      var empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = 'В этом списке пока нет дорам.';
+      itemsEl.appendChild(empty);
+      return;
+    }
+
+    var lines = ['Список дорам «' + name + '» (' + items.length + '):'];
+    items.forEach(function (it, idx) {
+      var nm = (it && typeof it.n === 'string') ? it.n : '';
+      if (!nm) return;
+      lines.push((idx + 1) + '. ' + nm);
+
+      var card = document.createElement('div');
+      card.className = 'item';
+
+      var num = document.createElement('div');
+      num.className = 'num';
+      num.textContent = String(idx + 1);
+      card.appendChild(num);
+
+      var pUrl = safePoster(it.p);
+      if (pUrl) {
+        var img = document.createElement('img');
+        img.className = 'poster';
+        img.src = pUrl;
+        img.alt = nm;
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.onerror = function () {
+          var ph = document.createElement('div');
+          ph.className = 'poster';
+          ph.textContent = nm.slice(0, 1).toUpperCase();
+          img.replaceWith(ph);
+        };
+        card.appendChild(img);
+      } else {
+        var ph = document.createElement('div');
+        ph.className = 'poster';
+        ph.textContent = nm.slice(0, 1).toUpperCase();
+        card.appendChild(ph);
+      }
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var t = document.createElement('div');
+      t.className = 'title';
+      t.textContent = nm;
+      meta.appendChild(t);
+
+      var parts = [];
+      if (typeof it.r === 'number' && it.r > 0) parts.push('★ ' + it.r.toFixed(1));
+      if (typeof it.e === 'number' && it.e > 0) parts.push(it.e + ' сер.');
+      if (it.o === true) parts.push('выходит');
+      if (parts.length) {
+        var d = document.createElement('div');
+        d.className = 'details';
+        d.textContent = parts.join(' · ');
+        meta.appendChild(d);
+      }
+      card.appendChild(meta);
+      itemsEl.appendChild(card);
+    });
+
+    lines.push('', location.href);
+    copyBtn.hidden = false;
+    copyBtn.onclick = function () {
+      var text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = 'Скопировано!';
+          setTimeout(function () { copyBtn.textContent = 'Скопировать список'; }, 2000);
+        });
+      }
+    };
+  }
+
+  if (typeof DecompressionStream === 'function') {
+    var bytes = base64UrlToBytes(token);
+    var ds = new DecompressionStream('gzip');
+    new Response(new Blob([bytes]).stream().pipeThrough(ds)).text()
+      .then(function (txt) { render(JSON.parse(txt)); })
+      .catch(function () {
+        var empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Не удалось показать список в браузере, но кнопка «Открыть в Дорамире» всё равно передаст его в приложение.';
+        itemsEl.appendChild(empty);
+      });
+  } else {
+    var note = document.createElement('div');
+    note.className = 'empty';
+    note.textContent = 'Этот браузер не умеет распаковывать предпросмотр списка — нажмите «Открыть в Дорамире» выше.';
+    itemsEl.appendChild(note);
+  }
+})();
+</script>
+</body>
+</html>
