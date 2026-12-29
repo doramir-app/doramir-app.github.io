@@ -1,7 +1,7 @@
 {
-  "versionCode": 42,
-  "versionName": "0.19.5",
-  "apk": "https://github.com/doramir-app/doramir-app.github.io/releases/download/v0.19.5/doramir.apk",
-  "size": 6525674,
-  "notes": "Небольшое обновление"
+  "versionCode": 43,
+  "versionName": "0.19.6",
+  "apk": "https://github.com/doramir-app/doramir-app.github.io/releases/download/v0.19.6/doramir.apk",
+  "size": 6558606,
+  "notes": "Свои списки в закладках, импорт и отправка списков друзьям, более быстрая загрузка статистики, точный подсчёт серий (без «Весь сезон») и общие исправления стабильности."
 }
