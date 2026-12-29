@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дорамир — дорамы на телефоне, Android TV и Windows</title>
-<meta name="description" content="Бесплатное приложение для Android, Android TV и Windows: корейские, китайские и японские дорамы с озвучкой и субтитрами, синхронизация между телефоном и телевизором.">
+<meta name="description" content="Бесплатное приложение для Android, Android TV и Windows: корейские, китайские и японские дорамы с озвучкой и субтитрами, свои списки с импортом и обменом, синхронизация между устройствами.">
 <meta name="theme-color" content="#0E0E14">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Дорамир — дорамы на телефоне, Android TV и Windows">
-<meta property="og:description" content="Озвучки и субтитры, продолжение с того же места, общая история на телефоне и телевизоре. Бесплатно.">
+<meta property="og:description" content="Озвучки и субтитры, закладки со статусами и свои списки, импорт и обмен списками с друзьями, общая история на телефоне, ТВ и ПК. Бесплатно.">
 <meta property="og:image" content="assets/og.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -69,6 +69,12 @@ nav a:hover { color: var(--text); }
 .btn.primary { background: var(--accent); border-color: var(--accent); }
 .btn:hover { filter: brightness(1.08); }
 .meta { color: var(--faint); font-size: 14px; margin-top: 14px; }
+.whats-new {
+  margin-top: 16px; padding: 12px 16px; border-radius: 14px; max-width: 540px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); font-size: 14px; line-height: 1.5;
+}
+.whats-new b { color: var(--accent-soft); font-weight: 600; }
 .hero-shots { position: relative; height: 560px; }
 .phone {
   position: absolute; width: 250px; border-radius: 30px; overflow: hidden;
@@ -188,7 +194,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap">
       <div>
         <h1>Все дорамы —<br>в <span>одном</span> приложении</h1>
-        <p>Корейские, китайские, японские и тайские дорамы с озвучкой и субтитрами. На телефоне, телевизоре и компьютере — с общей историей и продолжением с того же места.</p>
+        <p>Корейские, китайские, японские и тайские дорамы с озвучкой и субтитрами. Свои списки и импорт от друзей, общая история и продолжение с того же места — на телефоне, ТВ и компьютере.</p>
         <div class="buttons">
           <a class="btn primary" href="https://github.com/doramir-app/doramir-app.github.io/releases/latest/download/doramir.apk" download>
             <svg aria-hidden="true"><use href="#i-download"/></svg>Скачать для Android
@@ -201,6 +207,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </a>
         </div>
         <div class="meta" id="version">Бесплатно · Android 6.0 и новее · один файл для телефона и ТВ</div>
+        <div class="whats-new" id="whats-new" hidden></div>
       </div>
       <div class="hero-shots" aria-hidden="true">
         <img class="phone one" src="assets/phone_home.webp" alt="" width="540" height="1080">
@@ -217,32 +224,47 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></div>
           <h3>Озвучки и субтитры</h3>
-          <p>Несколько команд озвучки на выбор. Приложение запоминает вашу озвучку для каждой дорамы.</p>
+          <p>Несколько команд озвучки на выбор. Дорамир запоминает озвучку для каждой дорамы и сам подбирает рабочий плеер, если источник недоступен в вашей стране.</p>
         </div>
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></div>
           <h3>С того же места</h3>
-          <p>Раздел «Досмотреть» и кнопка «Продолжить» — серия включается там, где вы остановились.</p>
+          <p>Раздел «Досмотреть» и кнопка «Продолжить» — серия открывается там, где вы остановились. В настройках можно включить перемотку с кадрами.</p>
         </div>
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h11v10H4zM17 9h3v6h-3M9 20h1"/></svg></div>
-          <h3>Телефон и телевизор</h3>
-          <p>Один аккаунт на всех устройствах: избранное, история и прогресс общие. На ТВ вход по коду с телефона.</p>
+          <h3>Телефон, ТВ и Windows</h3>
+          <p>Один аккаунт на всех устройствах: закладки, списки, история и прогресс синхронизируются мгновенно. На ТВ и компьютере — вход по коду с телефона.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Закладки и свои списки</h3>
+          <p>Статусы «Смотрю», «В планах», «Просмотрено», «Отложено», «Брошено», отметка «Любимое» и собственные списки. После 5 минут просмотра дорама сама попадает в «Смотрю».</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg></div>
+          <h3>Импорт и обмен списками</h3>
+          <p>Вставьте список дорам текстом (на русском, английском или с годами) — приложение само найдёт тайтлы с ручной заменой. Делитесь списками с друзьями по коду.</p>
         </div>
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></div>
           <h3>Новые серии</h3>
-          <p>Раздел «Обновления» показывает, где вышли новые серии из вашего избранного.</p>
+          <p>Раздел «Обновления» показывает свежие серии из ваших закладок, а счётчик гаснет после просмотра. В карточке считается точное число серий без «Весь сезон».</p>
         </div>
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div>
           <h3>Удобный каталог</h3>
-          <p>Фильтры по жанрам, странам и годам, поиск, рейтинги, актёры и похожие дорамы.</p>
+          <p>Фильтры по жанрам, странам и годам, поиск, рейтинги, актёры и похожие дорамы. На телефоне — экран «Ещё» с аккаунтом, сводкой закладок и последней дорамой.</p>
         </div>
         <div class="card">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg></div>
           <h3>Свой плеер</h3>
-          <p>Выбор качества, автопереход на следующую серию, жесты на телефоне и управление пультом на ТВ.</p>
+          <p>Выбор качества, автопереход на следующую серию, жесты на телефоне, управление пультом на ТВ и горячие клавиши на Windows.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Поддержка и обновления</h3>
+          <p>Написать разработчику можно прямо из приложения в разделе «Ещё» или в настройках. Обновления приходят и ставятся поверх — история и списки сохраняются.</p>
         </div>
       </div>
     </div>
@@ -347,6 +369,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <p>Всё то же, но на большом экране и с клавиатурой: пробел — пауза, стрелки — перемотка, F — весь экран. Пока на компьютере работают не все плееры: Kodik и некоторые другие доступны только на телефоне и ТВ — в списке озвучек они серые.</p>
       </details>
       <details>
+        <summary>Как перенести список дорам из заметок или поделиться им с другом?</summary>
+        <p>Откройте «Закладки» → «Импорт» и вставьте текст — по одному названию на строку (можно с годом, на русском или английском). Приложение само найдёт совпадения, а любую строку можно поправить вручную через карандаш и сразу сохранить в нужный или новый список. Готовым списком можно поделиться кнопкой «Поделиться» — друг вставит полученный код в «Импорт».</p>
+      </details>
+      <details>
+        <summary>Как написать разработчику, если что-то не работает?</summary>
+        <p>В приложении откройте «Ещё» (на телефоне) или «Настройки» → «Написать разработчику». Сообщение придёт напрямую разработчику.</p>
+      </details>
+      <details>
         <summary>Как перенести историю на телевизор?</summary>
         <p>На телефоне: «Настройки» → «Синхронизация» → зарегистрируйтесь по e-mail. На телевизоре: «Настройки» → «Войти по коду с телефона», затем на телефоне «Подключить телевизор» и введите код с экрана.</p>
       </details>
@@ -392,6 +422,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       var meta = document.getElementById('version');
       var size = v.size ? ' · ' + (v.size / 1048576).toFixed(1).replace('.', ',') + ' МБ' : '';
       meta.textContent = 'Версия ' + v.versionName + size + ' · бесплатно · Android 6.0 и новее';
+      var wn = document.getElementById('whats-new');
+      if (wn && v.notes) {
+        wn.textContent = '';
+        var b = document.createElement('b');
+        b.textContent = 'Новое в ' + v.versionName + ': ';
+        wn.appendChild(b);
+        wn.appendChild(document.createTextNode(v.notes));
+        wn.hidden = false;
+      }
     })
     .catch(function () {});
 })();
